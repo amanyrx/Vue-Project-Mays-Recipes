@@ -31,17 +31,13 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useRecipes } from '@/stores/recipeStore.js'
+import { articles } from '../data/articles.js'
 
 const { recipes } = useRecipes()
 
 // Show only the first three on the homepage
 const featured = computed(() => recipes.value.slice(0, 3))
-
-// Placeholder articles, replace with your own data or store later
-const articles = [
-  { id: 1, title: 'Article title', summary: 'A short summary of the article.' },
-  { id: 2, title: 'Article title', summary: 'A short summary of the article.' }
-]
+const latestArticles = computed(() => articles.slice(0, 3))
 </script>
 
 <template>
@@ -69,9 +65,21 @@ const articles = [
 
   <section>
     <h2 class="content-title">Latest Articles</h2>
-    <article v-for="a in articles" :key="a.id" class="card">
-      <h3>{{ a.title }}</h3>
-      <p>{{ a.summary }}</p>
-    </article>
+    <RouterLink
+        v-for="a in latestArticles"
+        :key="a.id"
+        :to="`/article/${a.id}`"
+        class="card recipe-card"
+    >
+      <div class="thumb">
+        <img v-if="a.image" :src="a.image" :alt="a.title" />
+      </div>
+      <div>
+        <h3>{{ a.title }}</h3>
+        <p class="small">{{ a.summary }}</p>
+      </div>
+    </RouterLink>
+
+    <p><RouterLink to="/articles">View all articles</RouterLink></p>
   </section>
 </template>

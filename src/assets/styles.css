@@ -542,3 +542,52 @@ progress::-moz-progress-bar {
         width: 100%;
     }
 }
+.article-view {
+    display: block;
+}
+
+.article-main h1 {
+    font-weight: normal;
+    font-size: 1.4rem;
+    color: var(--brown);
+    margin-bottom: 14px;
+}
+
+.article-main h2 {
+    font-weight: normal;
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+.article-header {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    column-gap: 20px;
+    align-items: start;
+    margin-bottom: 20px;
+}
+
+.article-thumb {
+    width: 170px;
+    height: 170px;
+}
+
+.article-facts {
+    display: grid;
+    row-gap: 6px;
+    font-size: 0.85rem;
+}
+
+.article-body {
+    display: grid;
+    row-gap: 16px;
+    margin: 20px 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+    .article-header {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,4 +1,4 @@
-export const initialArticles = [
+export const articles = [
     {   id: 1,
         title: 'Eat the Rainbow: Why Colourful Plates Matter',
         author: 'Eleanor Hughes',
@@ -71,4 +71,11 @@ export const initialArticles = [
             'On the day, rest the turkey for at least 30 minutes under foil, which frees up the oven for roast potatoes and vegetables. Always follow the cooking guidance on the packaging and check with a probe thermometer that the thickest part of the meat is cooked through before serving.',
         category: 'Seasonal and Occasions'
     }
+]
+export const categories = [
+    'Baking',
+    'Recipes',
+    'Healthy Eating',
+    'Tips and Techniques',
+    'Seasonal and Occasions'
 ]
