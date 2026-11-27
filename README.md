@@ -133,14 +133,6 @@ The colour palette is defined as CSS custom properties in `main.css`:
 | 13 | Invalid recipe id | Open `/recipe/999` | Shows "no longer available" message, no crash | Pass      |
 | 14 | Invalid category | Open `/category/Nonsense` | Shows "Category not found" | Pass      |
 
-## Known Limitations / Planned Work
-
-- Recipe data is currently hardcoded in the views. Every recipe page shows the same placeholder recipe regardless of `id`.
-- Move recipe data into a shared file or store so `RecipeView` can look up the right recipe with `recipes.find(...)`.
-- Add pages for creating, editing and deleting recipes (e.g. a `/manage` route).
-- Wire up the search box, sidebar categories, newsletter and account links, which are currently placeholders.
-- Add a not-found route for unknown URLs.
-
 ## Author
 
 Amany Rozuan K00331923
