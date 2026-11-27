@@ -114,6 +114,25 @@ The colour palette is defined as CSS custom properties in `main.css`:
 | `--red-orange` | `#d1613c` |
 | `--grey`       | `#d9d9d9` |
 
+## Testing
+
+| # | Feature | Test steps | Expected result | Pass/Fail |
+| - | ------- | ---------- | --------------- |-----------|
+| 1 | Homepage | Open `/` | Up to 3 featured recipes and 3 latest articles are shown | Pass      |
+| 2 | Recipe link | Click a recipe card on the homepage | Opens `/recipe/:id` showing that recipe | Pass      |
+| 3 | Article link | Click an article on the homepage | Opens `/article/:id` showing title, author, date, summary and body | Pass      |
+| 4 | Recipe search | On `/recipes`, type part of a recipe name | List shows only matching recipes, and the count updates | Pass      |
+| 5 | Category filter | On `/recipes` or `/articles`, choose a category | Only items in that category are shown | Pass      |
+| 6 | Clear filters | Click "Clear filters" after searching | All items are shown again | Pass      |
+| 7 | Sidebar category (recipes) | Click **Baking** in the sidebar | Shows recipes in the Baking category | Pass      |
+| 8 | Sidebar category (articles) | Click **Healthy Eating** in the sidebar | Shows articles in that category | Pass      |
+| 9 | Empty category | Click a category with no items | Shows a "none in this category yet" message | Pass      |
+| 10 | Progress tracking | Tick steps on a recipe page | Progress bar and percentage update | Pass      |
+| 11 | Add recipe | Submit the form on `/manage` with valid data | New recipe appears on `/recipes` | Pass      |
+| 12 | Delete recipe | Delete a recipe on `/manage` | Recipe is removed from all lists | Pass      |
+| 13 | Invalid recipe id | Open `/recipe/999` | Shows "no longer available" message, no crash | Pass      |
+| 14 | Invalid category | Open `/category/Nonsense` | Shows "Category not found" | Pass      |
+
 ## Known Limitations / Planned Work
 
 - Recipe data is currently hardcoded in the views. Every recipe page shows the same placeholder recipe regardless of `id`.
