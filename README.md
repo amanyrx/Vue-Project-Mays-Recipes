@@ -1,42 +1,127 @@
-# vueprojectmaysrecipes
+# May's Recipes
 
-This template should help get you started developing with Vue 3 in Vite.
+An article-style recipe and baking website built with Vue 3 and Vue Router. Browse featured recipes on the homepage, open a recipe to read its steps, and tick off steps and ingredients as you cook while a progress bar tracks how far along you are.
 
-## Recommended IDE Setup
+## Features
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- **Homepage** with a list of featured recipe cards, each linking to its own recipe page
+- **Recipe view** showing the title, description and numbered steps
+- **Progress tracking**: tick steps as done and the progress bar updates automatically
+- **Ingredient checklist** to mark off ingredients you already have
+- **Article view** showing the title, summary and article body
+- **Routing** with Vue Router (no page reloads when navigating)
 
-## Recommended Browser Setup
+## Tech Stack
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- [Vue 3](https://vuejs.org/) (Composition API, `<script setup>`)
+- [Vue Router 4](https://router.vuejs.org/)
+- [Vite](https://vitejs.dev/)
+- Plain CSS (CSS Grid, custom properties)
 
-## Type Support for `.vue` Imports in TS
+## Getting Started
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+### Prerequisites
 
-## Customize configuration
+- [Node.js](https://nodejs.org/) 18 or newer
+- npm (comes with Node.js)
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+### Installation
 
-## Project Setup
-
-```sh
+```bash
+# install dependencies
 npm install
-```
 
-### Compile and Hot-Reload for Development
-
-```sh
+# start the development server
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+Then open the local URL printed in the terminal (usually `http://localhost:5173`).
 
-```sh
-npm run build
+### Other scripts
+
+```bash
+npm run build     # create a production build in /dist
+npm run preview   # preview the production build locally
 ```
+
+## Project Structure
+
+```
+src/
+├── assets/
+│   └── base.css                # global styles and colour variables
+│   └── styles.css              # main styles
+├── components/
+│   └── RecipeList.vue          # list of recipes (RouterLinks)
+│   └── SiteNav.vue             # main navigation (RouterLinks)
+├── router/
+│   └── index.js                # route definitions
+├── stores/
+│   └── recipeStore.js          # allows for editing and saving recipes
+├── views/
+│   ├── HomePage.vue            # featured recipes list
+│   └── RecipeView.vue          # single recipe with steps and progress bar
+│   └── ArticleView.vue         # single article with summary and body
+│   └── RecipeOverview.vue      # all recipes with search and filter function
+│   └── ManageRecipeView.vue    # single recipe with steps and progress bar
+│   └── ArticleOverview.vue     # all articles with filter
+│   └── CategoryView.vue        # all categories for filtered views
+│   └── NotFoundView.vue        # no recipes or articles found, return to homepage
+│   └── Account.vue             # under construction
+│   └── About.vue               # under construction
+│   └── Newsletter.vue          # under construction
+├── App.vue                     # page layout: header, nav, sidebar, content, footer
+└── main.js                     # app entry point, installs the router
+```
+
+## Routes
+
+| Path            | Name            | View              | Description                                                        |
+| --------------- | --------------- | ----------------- | ------------------------------------------------------------------ |
+| `/`             | `home`          | `Homepage`        | Featured recipes and latest articles                               |
+| `/recipes`      | `recipes`       | `RecipeOverview`  | All recipes with search and category filter                        |
+| `/recipe/:id`   | `recipe-detail` | `RecipeView`      | A single recipe, selected by `id`                                  |
+| `/manage`       | `manage`        | `ManageRecipeView`| Add, edit and delete recipes                                       |
+| `/articles`     | `articles`      | `ArticleOverview` | All articles with category filter                                  |
+| `/article/:id`  | `article-detail`| `ArticleView`     | A single article, selected by `id`                                 |
+| `/category/:name` | `category`    | `CategoryView`    | Recipes (Baking, Cooking) or articles (other categories) by category |
+| `/about`        | `about`         | `About`           | About the site                                                     |
+| `/newsletter`   | `newsletter`    | `Newsletter`      | Newsletter page                                                    |
+| `/account`      | `account`       | `Account`         | Account page                                                       |
+
+### Route parameters
+
+- `:id` is the numeric id of the recipe or article. It is read in the view with `useRoute()` and converted with `Number(route.params.id)`.
+- `:name` is the category name (for example `Baking` or `Healthy Eating`). It must match a name in `src/data/categories.js`.
+
+## How It Works
+
+1. `HomePage.vue` renders a card for each recipe using `v-for`. Each card is a `RouterLink` pointing to `/recipe/<id>`.
+2. `src/router/index.js` matches that URL to `RecipeView`.
+3. `src/App.vue` renders the matched view inside `<RouterView />`, while the header, sidebar and footer stay in place.
+4. `RecipeView.vue` keeps its steps and ingredients in reactive state. A `computed` property works out the percentage of completed steps, which drives the width of the progress bar.
+
+## Design
+
+The colour palette is defined as CSS custom properties in `main.css`:
+
+| Variable       | Colour    |
+| -------------- | --------- |
+| `--brown`      | `#5c200f` |
+| `--orange`     | `#edad4e` |
+| `--cream`      | `#faedcb` |
+| `--yellow`     | `#f9df70` |
+| `--red-orange` | `#d1613c` |
+| `--grey`       | `#d9d9d9` |
+
+## Known Limitations / Planned Work
+
+- Recipe data is currently hardcoded in the views. Every recipe page shows the same placeholder recipe regardless of `id`.
+- Move recipe data into a shared file or store so `RecipeView` can look up the right recipe with `recipes.find(...)`.
+- Add pages for creating, editing and deleting recipes (e.g. a `/manage` route).
+- Wire up the search box, sidebar categories, newsletter and account links, which are currently placeholders.
+- Add a not-found route for unknown URLs.
+
+## Author
+
+Amany Rozuan K00331923
