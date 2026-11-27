@@ -108,6 +108,7 @@ ul {
 
 .side-link {
     color: var(--cream);
+    line-height: 1em;
 }
 
 .subscribe-btn {
@@ -204,8 +205,8 @@ ul {
 }
 
 .description {
-    margin-bottom: 20px;
-    font-size: 0.85rem;
+    margin-bottom: 30px;
+    font-size: 1rem;
 }
 
 .step {
@@ -221,8 +222,8 @@ ul {
 }
 
 .step-text {
-    font-size: 0.7rem;
-    margin: 4px 0 0 16px;
+    font-size: 1rem;
+    margin: 0 0 0 16px;
 }
 
 .check {
@@ -264,7 +265,7 @@ ul {
 }
 
 .small {
-    font-size: 0.7rem;
+    font-size: 0.9rem;
 }
 
 /* FOOTER */
@@ -445,7 +446,7 @@ button:disabled {
 
 .exercise small,
 .exercise p {
-    font-size: 0.75rem;
+    font-size: 1rem;
 }
 
 .exercise a:hover {
@@ -542,6 +543,7 @@ progress::-moz-progress-bar {
         width: 100%;
     }
 }
+/* ---------- ARTICLES ---------- */
 .article-view {
     display: block;
 }
@@ -575,19 +577,90 @@ progress::-moz-progress-bar {
 .article-facts {
     display: grid;
     row-gap: 6px;
-    font-size: 0.85rem;
+    font-size: 1rem;
 }
 
 .article-body {
     display: grid;
     row-gap: 16px;
     margin: 20px 0;
-    font-size: 0.75rem;
+    font-size: 1rem;
     line-height: 1.5;
 }
 
 @media (max-width: 700px) {
     .article-header {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- SEARCH AND FILTER ---------- */
+/* SEARCH AND FILTER BAR */
+.filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) auto;
+    gap: 14px;
+    align-items: end;
+    background: var(--yellow);
+    padding: 16px 20px;
+}
+
+.filter-field {
+    display: grid;
+    row-gap: 4px;
+}
+
+.filter-field label {
+    font-size: 0.85rem;
+    color: var(--brown);
+}
+
+.filters input[type="search"],
+.filters select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 2.8px solid var(--brown);
+    background: #faedcb;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.filters input[type="search"]::placeholder {
+    color: #8a6a5c;
+}
+
+.filter-clear {
+    padding: 8px 16px;
+    background: var(--red-orange);
+    color: #ffffff;
+    border: 2.8px solid var(--brown);
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-align: center;
+}
+
+.filter-clear:hover {
+    background: var(--brown);
+}
+
+/* Keyboard focus must stay visible */
+.filters input:focus-visible,
+.filters select:focus-visible,
+.filter-clear:focus-visible {
+    outline: 3px solid var(--brown);
+    outline-offset: 2px;
+}
+
+/* "3 of 6 articles shown" message */
+[role="status"] {
+    font-size: 0.85rem;
+    text-align: right;
+}
+
+@media (max-width: 700px) {
+    .filters {
         grid-template-columns: 1fr;
     }
 }

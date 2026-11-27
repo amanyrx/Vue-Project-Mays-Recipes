@@ -57,7 +57,11 @@ const latestArticles = computed(() => articles.slice(0, 3))
       <div class="thumb">
         <img v-if="r.image" :src="r.image" :alt="r.name" />
       </div>
-      <h3>{{ r.name }}</h3>
+      <div>
+        <h3>{{ r.name }}</h3>
+        <p class="small">{{r.description}}</p>
+      </div>
+
     </RouterLink>
 
     <p><RouterLink to="/recipes">View all recipes</RouterLink></p>

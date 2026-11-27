@@ -2,16 +2,10 @@
 import { ref } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 import SiteNav from './components/SiteNav.vue'
+import { categories } from "@/data/categories.js";
 
 const route = useRoute()
-
-const categories = [
-  'Baking',
-  'Cooking',
-  'Healthy Eating',
-  'Techniques & Tips',
-  'Seasonal & Occasions'
-]
+const search = ref('')
 
 </script>
 
@@ -23,8 +17,8 @@ const categories = [
       <nav class="top-nav" aria-label="Site links">
         <RouterLink to="about">About</RouterLink>
         <RouterLink to="recipes">More Recipes</RouterLink>
-        <a href="#">More Articles</a>
-        <a href="#">Account</a>
+        <RouterLink to="articles">More Articles</RouterLink>
+        <RouterLink to="account">Account</RouterLink>
       </nav>
     </header>
     <SiteNav />
@@ -33,12 +27,23 @@ const categories = [
       <aside class="sidebar">
         <h2>More Articles</h2>
         <ul>
+<!--          <li v-for="c in categories" :key="c">-->
+<!--            <a href="#">{{ c }}</a>-->
+<!--          </li>-->
           <li v-for="c in categories" :key="c">
-            <a href="#">{{ c }}</a>
+            <RouterLink :to="{ name: 'category', params: { name: c } }" exact-active-class="side-current">
+              {{ c }}
+            </RouterLink>
           </li>
         </ul>
-        <a href="#" class="side-link">Newsletter</a>
-        <a href="#" class="side-link">Account</a>
+<!--        <a href="#" class="side-link">Newsletter</a>-->
+        <div class="side-link">
+          <RouterLink to="newsletter">Newsletter</RouterLink>
+        </div>
+        <div class="side-link">
+          <RouterLink to="account">Account</RouterLink>
+        </div>
+<!--        <a href="#" class="side-link">Account</a>-->
         <button class="subscribe-btn">Subscribe to newsletter</button>
       </aside>
 

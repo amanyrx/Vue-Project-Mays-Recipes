@@ -1,7 +1,8 @@
 <script setup>
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { articles, categories } from '../data/articles.js'
+import { articles } from '../data/articles.js'
+import { categories} from "@/data/categories.js";
 
 const route = useRoute()
 
@@ -27,11 +28,14 @@ const paragraphs = computed(() => (article.value ? article.value.body.split('\n\
               {{ article.category }}
             </RouterLink>
           </li>
+          <li>
+            <h2>Summary</h2>
+            <p class="description">{{ article.summary }}</p>
+          </li>
         </ul>
       </div>
 
-      <h2>Summary</h2>
-      <p class="description">{{ article.summary }}</p>
+
 
       <div class="article-body">
         <p v-for="(para, i) in paragraphs" :key="i">{{ para }}</p>

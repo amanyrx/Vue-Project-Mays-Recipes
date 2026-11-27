@@ -39,17 +39,25 @@ function clearFilters() {
 <!--    </progress>-->
 
     <h1 tabindex="-1">Find a recipe</h1>
-    <label for="exercise-search">Search recipe names</label>
-    <input id="exercise-search" v-model="searchQuery" type="search">
-    <label for="exercise-category">Category</label>
-    <select id="exercise-category" v-model="selectedCategory">
-      <option value="">All categories</option>
-      <option v-for="category in categories" :key="category" :value="category">
-        {{ category }}
-      </option>
-    </select>
+    <div class="filters">
+      <div class="filter-field">
+        <label for="exercise-search">Search recipe names</label>
+        <input id="exercise-search" v-model="searchQuery" type="search">
+      </div>
 
-    <button type="button" @click="clearFilters">Clear filters</button>
+      <div class="filter-field">
+        <label for="exercise-category">Category</label>
+        <select id="exercise-category" v-model="selectedCategory">
+          <option value="">All categories</option>
+          <option v-for="category in categories" :key="category" :value="category">
+            {{ category }}
+          </option>
+        </select>
+      </div>
+      <div class="filter-clear">
+        <button type="button" @click="clearFilters">Clear filters</button>
+      </div>
+    </div>
     <p role="status">{{ filteredRecipes.length }} of {{ recipes.length }} recipes shown.</p>
     <p v-if="recipes.length === 0">No recipes yet. Add one in Manage recipes.</p>
     <ul v-else-if="filteredRecipes.length" class="exercise-list">
